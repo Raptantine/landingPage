@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scold Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>KERANJANG ANDA</h2>
+            <button id="close-cart">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="total-section">
+                <span>TOTAL:</span>
+                <span id="cart-total">IDR 0</span>
+            </div>
+            <button id="open-checkout-btn" class="checkout-btn">LANJUT KE PEMBAYARAN</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <div id="size-modal" class="size-modal">
+        <div class="modal-content product-detail-layout">
+            <button id="close-modal">&times;</button>
+            <div class="product-modal-left">
+                <img id="modal-img" src="" alt="Product">
+            </div>
+            <div class="product-modal-right">
+                <h2 id="modal-product-name">NAMA PRODUK</h2>
+                <p id="modal-product-price">IDR 0</p>
+                <div class="size-selection">
+                    <p>PILIH UKURAN:</p>
+                    <div class="size-options">
+                        <input type="radio" name="size" value="S" id="s"><label for="s">S</label>
+                        <input type="radio" name="size" value="M" id="m"><label for="m">M</label>
+                        <input type="radio" name="size" value="L" id="l"><label for="l">L</label>
+                        <input type="radio" name="size" value="XL" id="xl"><label for="xl">XL</label>
+                    </div>
+                </div>
+                <button id="confirm-add-cart" class="checkout-btn">TAMBAH KE KERANJANG</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="announcement-bar-wrapper">
+            <div class="announcement-content">
+                <img src="img/WE’RE SCOLDING YOU NOW!.png" alt="Running Text">
+                <img src="img/WE’RE SCOLDING YOU NOW!.png" alt="Running Text">
+                <img src="img/WE’RE SCOLDING YOU NOW!.png" alt="Running Text">
+                <img src="img/WE’RE SCOLDING YOU NOW!.png" alt="Running Text">
+            </div>
+        </div>
+        <nav>
+
+            <div class="logo">
+                <a href="index.html"><img src="img/bloodLogo.png" alt="SCOLD" class="logo-img"></a>
+            </div>
+            <div class="nav-side nav-right">
+                <a href="#" id="cart-icon" class="cart-btn">KERANJANG (<span id="cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero"></section>
+
+    <main class="container">
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">SEMUA</button>
+            <button class="filter-btn" data-filter="T-SHIRT">T-SHIRT</button>
+            <button class="filter-btn" data-filter="PIN">PIN</button>
+        </div>
+        
+        <div class="product-grid">
+            <div class="product-card" data-category="T-SHIRT">
+                <div class="product-image">
+                    <img src="img/black ts.jpeg" alt="Product">
+                    <span class="badge">TERBARU</span>
+                </div>
+                <h3>HOPESFALL BLACK T-SHIRT</h3>
+                <p class="price">IDR 170.000</p>
+            </div>
+            <div class="product-card" data-category="T-SHIRT">
+                <div class="product-image">
+                    <img src="img/white ts.jpeg" alt="Product">
+                    <span class="badge">TERBARU</span>
+                </div>
+                <h3>HOPESFALL WHITE T-SHIRT</h3>
+                <p class="price">IDR 170.000</p>
+            </div>
+
+            <div class="product-card sold-out" data-category="T-SHIRT">
+                <div class="product-image">
+                    <img src="img/caged.webp" alt="Product">
+                    <span class="badge badge-sold">HABIS</span>
+                </div>
+                <h3>CAGED LABRA T-SHIRT</h3>
+                <p class="price">IDR 160.000</p>
+            </div>
+
+            <div class="product-card" data-category="PIN">
+                <div class="product-image">
+                    <img src="img/pin2.jpg" alt="Product">
+                    <span class="badge">TERBARU</span>
+                </div>
+                <h3>HUNTED 44mm PIN BUTTON</h3>
+                <p class="price">IDR 10.000</p>
+            </div>
+
+            <div class="product-card" data-category="PIN">
+                <div class="product-image">
+                    <img src="img/pinBndg.jpg" alt="Product">
+                    <span class="badge">TERBARU</span>
+                </div>
+                <h3>NOG0DNOM4STER 44mm PIN BUTTON</h3>
+                <p class="price">IDR 10.000</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="newsletter">
+            <h4>BUAT AKUN</h4>
+            <div class="input-group">
+                <input type="email" placeholder="Alamat Email"><button>→</button>
+            </div>
+        </div>
+        <p>&copy; 2026 SCOLD OFFICIAL STORE. POWERED BY RVPPSV.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
