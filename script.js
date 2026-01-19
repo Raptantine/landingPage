@@ -11,6 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const confirmAddBtn = document.getElementById('confirm-add-cart');
     const productCards = document.querySelectorAll('.product-card');
     const filterBtns = document.querySelectorAll('.filter-btn');
+    const productDescriptions = {
+        "HOPESFALL BLACK T-SHIRT": "Heavyweight Black Cotton 16s. High-quality plastisol ink. Regular fit. Made for durability and comfort in the pit.",
+        "HOPESFALL WHITE T-SHIRT": "Heavyweight White Cotton 16s. High-quality plastisol ink. Breathable fabric, perfect for your daily wear.",
+        "HUNTED 44mm PIN BUTTON": "High-quality 44mm glossy finish pin. Stainless steel back. Collectible item.",
+        "NOG0DNOM4STER 44mm PIN BUTTON": "High-quality 44mm matte finish pin. Iconic SCOLD logo design. Stainless steel back."
+    };
 
     // filter logic
     filterBtns.forEach(btn => {
@@ -59,17 +65,26 @@ document.addEventListener('DOMContentLoaded', () => {
     productCards.forEach(card => {
         if (!card.classList.contains('sold-out')) {
             card.addEventListener('click', () => {
+                const name = card.querySelector('h3').innerText;
+                const priceText = card.querySelector('.price').innerText;
                 const imgSrc = card.querySelector('img').src;
+    
+                // Ambil deskripsi dari object di atas, jika tidak ada pakai teks default
+                const description = productDescriptions[name] || "Official SCOLD merchandise. Limited release.";
+    
                 selectedProduct = {
-                    name: card.querySelector('h3').innerText,
-                    priceText: card.querySelector('.price').innerText,
-                    price: parseInt(card.querySelector('.price').innerText.replace(/[^0-9]/g, '')),
+                    name: name,
+                    priceText: priceText,
+                    price: parseInt(priceText.replace(/[^0-9]/g, '')),
                     imgSrc: imgSrc
                 };
-
+    
+                // Masukkan data ke Modal
                 document.getElementById('modal-img').src = imgSrc;
-                document.getElementById('modal-product-name').innerText = selectedProduct.name;
-                document.getElementById('modal-product-price').innerText = selectedProduct.priceText;
+                document.getElementById('modal-product-name').innerText = name;
+                document.getElementById('modal-product-price').innerText = priceText;
+                document.getElementById('modal-product-desc').innerText = description; // <--- UPDATE INI
+                
                 document.querySelectorAll('input[name="size"]').forEach(rad => rad.checked = false);
                 
                 sizeModal.style.display = 'flex';
